@@ -1,0 +1,211 @@
+/* YouTube-Plugin – Übersicht wie nexpell.de Referenz, Pagination wie News */
+.youtube-page {
+  width: 100%;
+  max-width: 100%;
+}
+
+.youtube-page .youtube-video-full {
+  margin-bottom: 1.25rem;
+}
+
+.youtube-page .youtube-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .youtube-page .youtube-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .youtube-page .youtube-video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.youtube-page .youtube-video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.youtube-page .youtube-video-grid > .youtube-card-wrap,
+.youtube-page .youtube-video-list-item > .youtube-card-wrap,
+.youtube-page .youtube-video-full > .youtube-card-wrap {
+  align-self: start;
+  min-width: 0;
+}
+
+.youtube-card-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.youtube-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.youtube-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.youtube-card__thumb {
+  display: block;
+  position: relative;
+  width: 100%;
+  text-decoration: none;
+  z-index: 1;
+}
+
+.youtube-card__thumb:hover {
+  text-decoration: none;
+}
+
+.youtube-card__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.youtube-card:hover .youtube-card__thumb img {
+  opacity: 0.88;
+  transform: scale(1.02);
+}
+
+.youtube-card--featured .youtube-card__thumb img {
+  min-height: 280px;
+}
+
+.youtube-play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 50px;
+  background: rgba(255, 0, 0, 0.92);
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.youtube-play-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.youtube-card:not(.youtube-card--featured) .youtube-play-btn {
+  width: 58px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.youtube-card:not(.youtube-card--featured) .youtube-play-btn::after {
+  border-width: 8px 0 8px 14px;
+}
+
+.youtube-page .youtube-card > a.youtube-watch-badge {
+  position: absolute !important;
+  right: 0.5rem !important;
+  bottom: 0.5rem !important;
+  left: auto !important;
+  top: auto !important;
+  z-index: 10;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.4rem 0.7rem 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff !important;
+  text-decoration: none !important;
+  background: rgba(15, 15, 15, 0.52) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  transform: none !important;
+  float: none !important;
+  width: auto;
+  max-width: calc(100% - 1rem);
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: auto !important;
+}
+
+.youtube-page .youtube-card > a.youtube-watch-badge:hover,
+.youtube-page .youtube-card > a.youtube-watch-badge:focus {
+  color: #fff !important;
+  text-decoration: none !important;
+  background: rgba(10, 10, 10, 0.58) !important;
+}
+
+.youtube-page .youtube-watch-badge__prefix,
+.youtube-page .youtube-watch-badge__brand {
+  display: inline-block !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.youtube-page .youtube-watch-badge__icon {
+  display: inline-flex !important;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.youtube-watch-badge__icon svg {
+  display: block;
+  width: 24px;
+  height: auto;
+}
+
+.youtube-watch-player {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin-bottom: 1.25rem;
+  background: #000;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.youtube-watch-player iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
