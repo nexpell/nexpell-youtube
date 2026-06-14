@@ -1,8 +1,0 @@
-{
-    "name": "YouTube",
-    "slug": "youtube",
-    "version": "1.0.0",
-    "author": "Nexpell",
-    "description": "YouTube channel and video integration",
-    "api_version": 1
-}
