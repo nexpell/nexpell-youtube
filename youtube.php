@@ -105,7 +105,7 @@ $youtubeConsent = (isset($_COOKIE['nexpell_consent_youtube']) && $_COOKIE['nexpe
 $youtubeDeclined = (isset($_COOKIE['nexpell_consent_youtube']) && $_COOKIE['nexpell_consent_youtube'] === 'declined');
 
 $langForFragment = (string)($_GET['lang'] ?? ($_SESSION['language'] ?? 'de'));
-$fragmentUrl = 'index.php?site=youtube&nx_youtube_fragment=1&lang=' . rawurlencode($langForFragment);
+$fragmentUrl = '/index.php?site=youtube&nx_youtube_fragment=1&lang=' . rawurlencode($langForFragment);
 
 // AJAX-Fragment (volles CMS, Cookie-Check) – nicht /includes/... direkt aufrufen
 if (!empty($_GET['nx_youtube_fragment'])) {
